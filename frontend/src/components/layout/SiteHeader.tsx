@@ -265,7 +265,7 @@ export function SiteHeader() {
             })}
 
             <Link href="/docs" className={navLinkClass(false)}>
-              Docs
+              Documentation
             </Link>
           </nav>
 
@@ -399,7 +399,7 @@ export function SiteHeader() {
                 className="flex min-h-[44px] items-center gap-2 border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
               >
                 <IconBook size={16} stroke={1.8} aria-hidden="true" />
-                Docs
+                Documentation
               </Link>
             </div>
 

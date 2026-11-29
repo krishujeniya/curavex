@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  IconArrowRight,
   IconBook,
   IconKey,
   IconHeartbeat,
@@ -386,7 +385,7 @@ export default function DocsPage() {
                 [
                   "Free",
                   "$0 / month",
-                  "5 web scoring requests per calendar month, 10 API calls per month per key, confidence intervals, feature attribution, drift monitoring",
+                  "5 web scoring requests per calendar month, 10 API calls per month per key, confidence intervals, feature attribution",
                 ],
                 [
                   "Enterprise",
@@ -408,40 +407,25 @@ export default function DocsPage() {
                 <li>
                   <Link
                     href="/scoring"
-                    className="group flex items-center justify-between gap-2 text-body text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
+                    className="group flex items-center text-body text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
                   >
                     Score a patient
-                    <IconArrowRight
-                      size={15}
-                      className="transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/monitoring"
-                    className="group flex items-center justify-between gap-2 text-body text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
+                    className="group flex items-center text-body text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
                   >
                     Manage API keys
-                    <IconArrowRight
-                      size={15}
-                      className="transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
                   </Link>
                 </li>
                 <li>
                   <Link
                     href="/#pricing"
-                    className="group flex items-center justify-between gap-2 text-body text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
+                    className="group flex items-center text-body text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
                   >
                     View plans
-                    <IconArrowRight
-                      size={15}
-                      className="transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
                   </Link>
                 </li>
                 </ul>

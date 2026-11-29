@@ -22,7 +22,6 @@ const FREE_FEATURES = [
   "Single-patient clinical scoring",
   "Calibrated 95% confidence intervals",
   "Local feature attribution breakdown",
-  "KS-test and PSI drift monitoring",
 ];
 
 const ENTERPRISE_FEATURES = [

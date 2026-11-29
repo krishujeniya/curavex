@@ -161,12 +161,23 @@ export function SiteHeader() {
     persistTheme(next);
   }
 
+  function handlePageNav(href: string) {
+    const [path, hash] = href.split("#");
+    const target = path === "" ? "/" : path;
+    if (target === normalizedPath && hash) return;
+    const root = document.documentElement;
+    root.style.scrollBehavior = "auto";
+    window.setTimeout(() => {
+      root.style.scrollBehavior = "";
+    }, 1000);
+  }
+
   const navLinkClass = (isActive: boolean) =>
     [
       "inline-flex h-9 items-center text-[14px] font-medium tracking-[0.01em] transition-colors whitespace-nowrap",
       "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cv-accent)]",
       isActive
-        ? "text-[var(--cv-text-primary)]"
+        ? "text-[var(--cv-text-primary)] underline decoration-2 underline-offset-[6px] decoration-[var(--cv-text-primary)]"
         : "text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]",
     ].join(" ");
 
@@ -184,6 +195,7 @@ export function SiteHeader() {
         <div className="mx-auto flex h-16 max-w-[1280px] items-center gap-6 px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
+            onClick={() => handlePageNav("/")}
             className="flex items-center gap-2.5 shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--cv-accent)]"
             aria-label="Curavex home"
           >
@@ -238,7 +250,10 @@ export function SiteHeader() {
                       <Link
                         key={item.label}
                         href={item.href}
-                        onClick={() => setProductsOpen(false)}
+                        onClick={() => {
+                          handlePageNav(item.href);
+                          setProductsOpen(false);
+                        }}
                         className="rounded-lg px-3.5 py-2 text-[13px] font-medium text-[var(--cv-text-secondary)] transition-colors hover:bg-[var(--cv-surface-raised)] hover:text-[var(--cv-text-primary)]"
                       >
                         {item.label}
@@ -258,6 +273,7 @@ export function SiteHeader() {
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={() => handlePageNav(item.href)}
                   aria-current={isActive ? "page" : undefined}
                   className={navLinkClass(isActive)}
                 >
@@ -268,6 +284,7 @@ export function SiteHeader() {
 
             <Link
               href="/docs"
+              onClick={() => handlePageNav("/docs")}
               aria-current={normalizedPath === "/docs" ? "page" : undefined}
               className={navLinkClass(normalizedPath === "/docs")}
             >
@@ -305,7 +322,7 @@ export function SiteHeader() {
               </span>
             ) : localUser ? (
               <div className="flex items-center gap-2">
-                <span className="hidden min-[950px]:inline-block text-[12px] font-medium text-[var(--cv-text-secondary)]">
+                <span className="hidden min-[950px]:inline-block text-[12px] font-semibold text-[var(--cv-text-secondary)]">
                   {localUser.name}
                 </span>
                 <button
@@ -328,12 +345,9 @@ export function SiteHeader() {
                 <button
                   type="button"
                   onClick={() => openAuthModal("signup")}
-                  className="hidden min-[950px]:inline-flex h-[38px] items-center gap-1.5 rounded-full bg-[var(--cv-accent)] px-4 text-[13px] font-semibold text-[var(--cv-on-accent)] transition-opacity hover:opacity-90 cursor-pointer"
+                  className="hidden min-[950px]:inline-flex h-[38px] items-center rounded-full bg-[var(--cv-accent)] px-4 text-[13px] font-semibold text-[var(--cv-on-accent)] transition-opacity hover:opacity-90 cursor-pointer"
                 >
                   Get started
-                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-3.5" aria-hidden="true">
-                    <path d="M3 8h10M9 4l4 4-4 4" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
                 </button>
               </>
             )}
@@ -377,6 +391,7 @@ export function SiteHeader() {
                       key={item.label}
                       href={item.href}
                       onClick={() => {
+                        handlePageNav(item.href);
                         setMobileOpen(false);
                         setMobileProductsOpen(false);
                       }}
@@ -388,22 +403,42 @@ export function SiteHeader() {
                 </div>
               )}
 
-              {NAV_LINKS.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
-                >
-                  {item.label}
-                </Link>
-              ))}
+              {NAV_LINKS.map((item) => {
+                const isActive = item.href.startsWith("/#")
+                  ? normalizedPath === "/"
+                  : normalizedPath === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => {
+                      handlePageNav(item.href);
+                      setMobileOpen(false);
+                    }}
+                    aria-current={isActive ? "page" : undefined}
+                    className={`flex min-h-[44px] items-center border-b border-[var(--cv-border)] px-1 text-[15px] font-medium ${
+                      isActive
+                        ? "text-[var(--cv-text-primary)] underline decoration-2 underline-offset-4 decoration-[var(--cv-text-primary)]"
+                        : "text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
 
               <Link
                 href="/docs"
-                onClick={() => setMobileOpen(false)}
+                onClick={() => {
+                  handlePageNav("/docs");
+                  setMobileOpen(false);
+                }}
                 aria-current={normalizedPath === "/docs" ? "page" : undefined}
-                className="flex min-h-[44px] items-center gap-2 border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
+                className={`flex min-h-[44px] items-center gap-2 border-b border-[var(--cv-border)] px-1 text-[15px] font-medium ${
+                  normalizedPath === "/docs"
+                    ? "text-[var(--cv-text-primary)] underline decoration-2 underline-offset-4 decoration-[var(--cv-text-primary)]"
+                    : "text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
+                }`}
               >
                 <IconBook size={16} stroke={1.8} aria-hidden="true" />
                 Documentation
@@ -424,7 +459,7 @@ export function SiteHeader() {
                   }}
                   className="flex min-h-[44px] flex-1 items-center justify-center rounded-full border border-[var(--cv-border)] px-3 text-[14px] font-medium text-[var(--cv-text-primary)] transition-colors hover:bg-[var(--cv-surface-raised)] cursor-pointer"
                 >
-                  Sign out ({localUser.name})
+                  Sign out (<span className="font-semibold">{localUser.name}</span>)
                 </button>
               ) : (
                 <>

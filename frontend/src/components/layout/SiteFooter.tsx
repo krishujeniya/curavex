@@ -2,7 +2,6 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { IconArrowUp } from "@tabler/icons-react";
 
 export function SiteFooter() {
   const wordmarkRef = React.useRef<HTMLDivElement | null>(null);
@@ -111,7 +110,6 @@ export function SiteFooter() {
             aria-label="Back to top"
           >
             <span>Back to top</span>
-            <IconArrowUp size={14} stroke={2} aria-hidden="true" />
           </button>
         </div>
       </div>

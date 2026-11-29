@@ -172,14 +172,8 @@ export function SiteHeader() {
     }, 1000);
   }
 
-  const navLinkClass = (isActive: boolean) =>
-    [
-      "inline-flex h-9 items-center text-[14px] font-medium tracking-[0.01em] transition-colors whitespace-nowrap",
-      "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cv-accent)]",
-      isActive
-        ? "text-[var(--cv-text-primary)] underline decoration-2 underline-offset-[6px] decoration-[var(--cv-text-primary)]"
-        : "text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]",
-    ].join(" ");
+  const navLinkClass =
+    "inline-flex h-9 items-center text-[14px] font-medium tracking-[0.01em] text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)] transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cv-accent)]";
 
   return (
     <>
@@ -229,7 +223,7 @@ export function SiteHeader() {
                 aria-expanded={productsOpen}
                 aria-haspopup="true"
                 className={[
-                  navLinkClass(false),
+                  navLinkClass,
                   "gap-1 cursor-pointer",
                   productsOpen ? "text-[var(--cv-text-primary)]" : "",
                 ].join(" ")}
@@ -275,7 +269,7 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={() => handlePageNav(item.href)}
                   aria-current={isActive ? "page" : undefined}
-                  className={navLinkClass(isActive)}
+                  className={navLinkClass}
                 >
                   {item.label}
                 </Link>
@@ -286,7 +280,7 @@ export function SiteHeader() {
               href="/docs"
               onClick={() => handlePageNav("/docs")}
               aria-current={normalizedPath === "/docs" ? "page" : undefined}
-              className={navLinkClass(normalizedPath === "/docs")}
+              className={navLinkClass}
             >
               Documentation
             </Link>
@@ -322,7 +316,7 @@ export function SiteHeader() {
               </span>
             ) : localUser ? (
               <div className="flex items-center gap-2">
-                <span className="hidden min-[950px]:inline-block text-[12px] font-semibold text-[var(--cv-text-secondary)]">
+                <span className="hidden min-[950px]:inline-block text-[12px] font-semibold text-[var(--cv-text-primary)]">
                   {localUser.name}
                 </span>
                 <button
@@ -416,11 +410,7 @@ export function SiteHeader() {
                       setMobileOpen(false);
                     }}
                     aria-current={isActive ? "page" : undefined}
-                    className={`flex min-h-[44px] items-center border-b border-[var(--cv-border)] px-1 text-[15px] font-medium ${
-                      isActive
-                        ? "text-[var(--cv-text-primary)] underline decoration-2 underline-offset-4 decoration-[var(--cv-text-primary)]"
-                        : "text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
-                    }`}
+                    className="flex min-h-[44px] items-center border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
                   >
                     {item.label}
                   </Link>
@@ -434,11 +424,7 @@ export function SiteHeader() {
                   setMobileOpen(false);
                 }}
                 aria-current={normalizedPath === "/docs" ? "page" : undefined}
-                className={`flex min-h-[44px] items-center gap-2 border-b border-[var(--cv-border)] px-1 text-[15px] font-medium ${
-                  normalizedPath === "/docs"
-                    ? "text-[var(--cv-text-primary)] underline decoration-2 underline-offset-4 decoration-[var(--cv-text-primary)]"
-                    : "text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
-                }`}
+                className="flex min-h-[44px] items-center gap-2 border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
               >
                 <IconBook size={16} stroke={1.8} aria-hidden="true" />
                 Documentation

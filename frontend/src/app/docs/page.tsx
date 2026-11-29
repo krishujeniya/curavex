@@ -78,12 +78,6 @@ const CONDITION_DRUGS = [
   ["Pain Relief", "Ibuprofen, Paracetamol, Tramadol"],
 ];
 
-const RATE_LIMITS = [
-  ["Free", "60", "10,000", "5 web scores / month"],
-  ["Standard (generated keys)", "300", "100,000", "10 calls / key / month"],
-  ["Enterprise", "1,200", "1,000,000", "Custom contract volume"],
-];
-
 function Section({
   id,
   title,
@@ -401,17 +395,6 @@ export default function DocsPage() {
                 ],
               ]}
             />
-            <DocTable
-              head={["Tier", "Requests / min", "Calls / month", "Notes"]}
-              rows={RATE_LIMITS}
-            />
-            <p className="text-caption text-[var(--cv-text-secondary)]">
-              Quotas reset at the start of each calendar month (UTC). Web
-              scoring consumes your account quota; API calls consume the
-              calling key&apos;s quota. The public{" "}
-              <code className="font-mono">demo_key_public_guest</code> sandbox
-              key works without sign-in for testing.
-            </p>
           </Section>
         </div>
 

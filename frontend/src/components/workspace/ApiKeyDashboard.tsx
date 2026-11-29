@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { IconKey, IconRefresh } from "@tabler/icons-react";
+import { IconKey } from "@tabler/icons-react";
 import { Button } from "@/components/wensity/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/wensity/card";
 import { EmptyState } from "@/components/wensity/empty-state";
@@ -41,7 +41,6 @@ export function ApiKeyDashboard() {
           variant="outline"
           size="md"
           loading={loading}
-          leftIcon={<IconRefresh size={16} />}
           onClick={() => void load()}
           className="min-h-[44px]"
         >

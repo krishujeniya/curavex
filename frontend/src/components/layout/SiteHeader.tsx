@@ -8,10 +8,6 @@ import {
   UserButton,
   useAuth,
 } from "@clerk/react";
-import {
-  IconBook,
-  IconChevronDown,
-} from "@tabler/icons-react";
 import { isClerkConfigured } from "@/components/auth/ClerkAuthWrapper";
 import { useLocalAuth } from "@/components/auth/AuthProvider";
 import { HamburgerMenu } from "@/components/wensity/animated-hamburger-menu";
@@ -229,11 +225,6 @@ export function SiteHeader() {
                 ].join(" ")}
               >
                 Products
-                <IconChevronDown
-                  size={14}
-                  className={`transition-transform duration-200 ${productsOpen ? "rotate-180" : ""}`}
-                  aria-hidden="true"
-                />
               </button>
 
               {productsOpen && (
@@ -372,11 +363,6 @@ export function SiteHeader() {
                 className="flex min-h-[44px] items-center justify-between border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-primary)]"
               >
                 Products
-                <IconChevronDown
-                  size={16}
-                  className={`transition-transform duration-200 ${mobileProductsOpen ? "rotate-180" : ""}`}
-                  aria-hidden="true"
-                />
               </button>
               {mobileProductsOpen && (
                 <div className="flex flex-col pb-1">
@@ -424,9 +410,8 @@ export function SiteHeader() {
                   setMobileOpen(false);
                 }}
                 aria-current={normalizedPath === "/docs" ? "page" : undefined}
-                className="flex min-h-[44px] items-center gap-2 border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
+                className="flex min-h-[44px] items-center border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
               >
-                <IconBook size={16} stroke={1.8} aria-hidden="true" />
                 Documentation
               </Link>
             </div>

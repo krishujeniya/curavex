@@ -12,11 +12,9 @@ import {
 export const metadata: Metadata = {
   title: "User Guide — Curavex",
   description:
-    "Curavex user manual: what the platform does, how to score patients, manage API keys, understand plans and quotas, and call the prediction API.",
+    "Curavex user guide: what the platform does, how to score patients, manage API keys, and understand plans, quotas, and rate limits.",
   alternates: { canonical: "https://curavex.pages.dev/docs" },
 };
-
-const API_BASE = "https://api.curavex.workers.dev";
 
 const SECTIONS = [
   { id: "overview", label: "What is Curavex" },
@@ -24,8 +22,6 @@ const SECTIONS = [
   { id: "scoring", label: "Scoring patients" },
   { id: "api-keys", label: "API keys" },
   { id: "plans", label: "Plans & quotas" },
-  { id: "api", label: "API reference" },
-  { id: "troubleshooting", label: "Troubleshooting" },
 ];
 
 const INPUT_FIELDS = [
@@ -82,60 +78,11 @@ const CONDITION_DRUGS = [
   ["Pain Relief", "Ibuprofen, Paracetamol, Tramadol"],
 ];
 
-const API_ENDPOINTS = [
-  ["GET", "/healthz", "Service health and active model probe"],
-  ["GET", "/api/v1/metadata/clinical", "Supported conditions, compounds, and bounds"],
-  ["GET", "/api/v1/metadata/dataset-stats", "Reference cohort statistics"],
-  ["POST", "/api/v1/predict", "Score a single patient regimen"],
-  ["POST", "/api/v1/predict/upload-csv", "Score a CSV cohort (multipart upload)"],
-  ["GET", "/api/v1/models", "List registered models and metrics"],
-  ["POST", "/api/v1/models/benchmark", "Benchmark candidate algorithms"],
-  ["POST", "/api/v1/models/{id}/promote", "Promote a model to PRODUCTION"],
-  ["GET", "/api/v1/monitoring/metrics", "Latency percentiles, throughput, errors"],
-  ["GET", "/api/v1/monitoring/drift", "KS-test and PSI drift status"],
-  ["GET", "/api/v1/monitoring/logs", "Recent inference audit trail"],
-  ["GET", "/api/v1/api-keys", "List your API keys (masked)"],
-  ["POST", "/api/v1/api-keys/generate", "Create a new API key"],
-  ["DELETE", "/api/v1/api-keys/{id}", "Delete an API key"],
-  ["GET", "/api/v1/api-keys/usage", "Per-key monthly usage"],
-  ["GET", "/api/v1/billing/status", "Your plan and monthly usage"],
-  ["POST", "/api/v1/billing/enterprise-inquiry", "Submit an enterprise inquiry"],
-  ["POST", "/api/v1/auth/signup", "Create an account, get a session token"],
-  ["POST", "/api/v1/auth/signin", "Sign in, get a session token"],
-  ["GET", "/api/v1/auth/me", "Current user profile"],
-  ["POST", "/api/v1/auth/signout", "Revoke the session token"],
-];
-
 const RATE_LIMITS = [
   ["Free", "60", "10,000", "5 web scores / month"],
   ["Standard (generated keys)", "300", "100,000", "10 calls / key / month"],
   ["Enterprise", "1,200", "1,000,000", "Custom contract volume"],
 ];
-
-const PREDICT_SNIPPET = `curl -X POST ${API_BASE}/api/v1/predict \\
-  -H "Content-Type: application/json" \\
-  -H "X-API-Key: <YOUR_CURAVEX_API_KEY>" \\
-  -d '{
-    "Age": 54,
-    "Gender": "Male",
-    "Condition": "Hypertension",
-    "Drug_Name": "Amlodipine",
-    "Dosage_mg": 250,
-    "Treatment_Duration_days": 30
-  }'`;
-
-const PREDICT_RESPONSE = `{
-  "predicted_score": 7.42,
-  "effectiveness_level": "High",
-  "confidence_interval": [6.10, 8.74],
-  "model_id": "gradient_boosting-v2.0.0-c31272",
-  "algorithm": "gradient_boosting",
-  "feature_attributions": [
-    { "feature": "Dosage_mg", "impact": 0.81 },
-    { "feature": "Condition", "impact": 0.44 }
-  ],
-  "latency_ms": 3.2
-}`;
 
 function Section({
   id,
@@ -153,21 +100,6 @@ function Section({
       </h2>
       {children}
     </section>
-  );
-}
-
-function CodeBlock({ code, label }: { code: string; label?: string }) {
-  return (
-    <div className="space-y-2">
-      {label ? (
-        <span className="text-caption font-mono text-[var(--cv-text-secondary)]">
-          {label}
-        </span>
-      ) : null}
-      <pre className="overflow-x-auto rounded-xl border border-[#2e2e2e] bg-[#0a0a0a] p-4 font-mono text-caption leading-[1.6] text-[#f0f0f0]">
-        <code>{code}</code>
-      </pre>
-    </div>
   );
 }
 
@@ -215,12 +147,6 @@ function DocTable({
     </div>
   );
 }
-
-const METHOD_STYLES: Record<string, string> = {
-  GET: "text-[var(--cv-accent)]",
-  POST: "text-emerald-500",
-  DELETE: "text-red-400",
-};
 
 export default function DocsPage() {
   return (
@@ -487,143 +413,6 @@ export default function DocsPage() {
               key works without sign-in for testing.
             </p>
           </Section>
-
-          <Section id="api" title="API reference">
-            <p className="text-body text-[var(--cv-text-secondary)]">
-              Base URL: <code className="font-mono">{API_BASE}</code>. All
-              endpoints live under <code className="font-mono">/api/v1</code>{" "}
-              except <code className="font-mono">/healthz</code>. Authenticate
-              with <code className="font-mono">X-API-Key</code> or a session{" "}
-              <code className="font-mono">Bearer</code> token from{" "}
-              <code className="font-mono">/api/v1/auth/signin</code>. Machine-
-              readable spec:{" "}
-              <a
-                href={`${API_BASE}/openapi.json`}
-                className="text-[var(--cv-text-primary)] underline underline-offset-4"
-                rel="noopener noreferrer"
-              >
-                openapi.json
-              </a>{" "}
-              · interactive docs:{" "}
-              <a
-                href={`${API_BASE}/docs`}
-                className="text-[var(--cv-text-primary)] underline underline-offset-4"
-                rel="noopener noreferrer"
-              >
-                {API_BASE}/docs
-              </a>
-              .
-            </p>
-
-            <div className="overflow-x-auto rounded-xl border border-[var(--cv-border)]">
-              <table className="w-full min-w-[640px] border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-[var(--cv-border)] bg-[var(--cv-surface)]">
-                    {["Method", "Endpoint", "Description"].map((h) => (
-                      <th
-                        key={h}
-                        scope="col"
-                        className="px-4 py-3 text-caption font-medium text-[var(--cv-text-secondary)]"
-                      >
-                        {h}
-                      </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {API_ENDPOINTS.map(([method, path, desc]) => (
-                    <tr
-                      key={path}
-                      className="border-b border-[var(--cv-border)] last:border-b-0"
-                    >
-                      <td className="px-4 py-3">
-                        <code
-                          className={`font-mono text-caption font-medium ${METHOD_STYLES[method]}`}
-                        >
-                          {method}
-                        </code>
-                      </td>
-                      <td className="px-4 py-3">
-                        <code className="font-mono text-caption text-[var(--cv-text-primary)]">
-                          {path}
-                        </code>
-                      </td>
-                      <td className="px-4 py-3 text-body text-[var(--cv-text-secondary)]">
-                        {desc}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              <CodeBlock label="Request — POST /api/v1/predict" code={PREDICT_SNIPPET} />
-              <CodeBlock label="Response (abridged)" code={PREDICT_RESPONSE} />
-            </div>
-
-            <div className="space-y-2">
-              <h3 className="text-label text-[var(--cv-text-primary)]">
-                Common errors
-              </h3>
-              <ul className="space-y-2 text-body text-[var(--cv-text-secondary)] list-disc pl-5">
-                <li>
-                  <code className="font-mono">401</code> — missing, invalid,
-                  or revoked API key / session token.
-                </li>
-                <li>
-                  <code className="font-mono">422</code> — input outside
-                  clinical bounds or an unapproved condition–compound pair.
-                </li>
-                <li>
-                  <code className="font-mono">429</code> — rate limit or
-                  monthly quota exceeded; retry after the period resets.
-                </li>
-                <li>
-                  <code className="font-mono">413</code> — request body too
-                  large (CSV uploads have a size cap).
-                </li>
-              </ul>
-            </div>
-          </Section>
-
-          <Section id="troubleshooting" title="Troubleshooting">
-            <div className="space-y-4">
-              {[
-                [
-                  "I used all my free scoring requests",
-                  "The free plan includes 5 scoring requests per calendar month. Usage resets monthly; check the counter above the scoring form or upgrade to Enterprise for custom volume.",
-                ],
-                [
-                  "My API key stopped working",
-                  "Keys can be deleted from /monitoring, and a revoked key returns 401. If you lost the key, it cannot be recovered — create a new one (max 3 per account).",
-                ],
-                [
-                  "A compound is rejected for my condition",
-                  "Only approved condition–compound pairs are accepted. Check the mapping table above or GET /api/v1/metadata/clinical for the live list.",
-                ],
-                [
-                  "Where do I see API usage?",
-                  "The Dashboard tab on /monitoring shows active keys, calls this month against the 10-call monthly limit, total calls, and per-key progress bars.",
-                ],
-                [
-                  "Where is the interactive API documentation?",
-                  `${API_BASE}/docs` +
-                    " renders an interactive reference, and /openapi.json serves the full OpenAPI 3.1 spec.",
-                ],
-              ].map(([q, a]) => (
-                <div
-                  key={q}
-                  className="rounded-xl border border-[var(--cv-border)] bg-[var(--cv-surface)] p-5 space-y-2"
-                >
-                  <h3 className="text-label text-[var(--cv-text-primary)]">
-                    {q}
-                  </h3>
-                  <p className="text-body text-[var(--cv-text-secondary)]">{a}</p>
-                </div>
-              ))}
-            </div>
-          </Section>
         </div>
 
         <aside className="lg:col-span-4 min-w-0">
@@ -658,21 +447,6 @@ export default function DocsPage() {
                       aria-hidden="true"
                     />
                   </Link>
-                </li>
-                <li>
-                  <a
-                    href={`${API_BASE}/docs`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between gap-2 text-body text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
-                  >
-                    Interactive API docs
-                    <IconArrowRight
-                      size={15}
-                      className="transition-transform group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </a>
                 </li>
                 <li>
                   <Link

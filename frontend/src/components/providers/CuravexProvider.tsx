@@ -7,7 +7,6 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import {
   curavexApi,
-  getApiBaseUrl,
   setAuthTokenGetter,
   type ApiKeyRecord,
   type AuditLogEntry,
@@ -30,7 +29,6 @@ interface CuravexContextValue {
   apiKeys: ApiKeyRecord[];
   billingStatus: BillingStatus | null;
   apiStatus: "live" | "connecting" | "offline";
-  docsUrl: string;
   refreshModels: () => Promise<void>;
   refreshTelemetry: () => Promise<void>;
   refreshDrift: () => Promise<void>;
@@ -65,9 +63,6 @@ function ClerkTokenBridge({
 }
 
 export function CuravexProvider({ children }: { children: React.ReactNode }) {
-  const [docsUrl, setDocsUrl] = React.useState(
-    "https://api.curavex.workers.dev/docs",
-  );
   const [apiStatus, setApiStatus] = React.useState<
     "live" | "connecting" | "offline"
   >("connecting");
@@ -128,9 +123,6 @@ export function CuravexProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   React.useEffect(() => {
-    const base = getApiBaseUrl();
-    if (base) setDocsUrl(`${base}/docs`);
-
     let mounted = true;
     void curavexApi
       .getClinicalMetadata()
@@ -170,7 +162,6 @@ export function CuravexProvider({ children }: { children: React.ReactNode }) {
       apiKeys,
       billingStatus,
       apiStatus,
-      docsUrl,
       refreshModels,
       refreshTelemetry,
       refreshDrift,
@@ -188,7 +179,6 @@ export function CuravexProvider({ children }: { children: React.ReactNode }) {
       apiKeys,
       billingStatus,
       apiStatus,
-      docsUrl,
       refreshModels,
       refreshTelemetry,
       refreshDrift,
@@ -202,11 +192,11 @@ export function CuravexProvider({ children }: { children: React.ReactNode }) {
       {isClerkConfigured() && (
         <ClerkTokenBridge onSignedInChange={setSignedIn} />
       )}
-      <SiteHeader docsUrl={docsUrl} />
+      <SiteHeader />
       <main id="main-content" className="flex-1">
         {children}
       </main>
-      <SiteFooter docsUrl={docsUrl} />
+      <SiteFooter />
     </CuravexContext.Provider>
   );
 }

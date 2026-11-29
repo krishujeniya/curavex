@@ -30,10 +30,6 @@ const NAV_LINKS = [
   { href: "/#pricing", label: "Pricing" },
 ];
 
-interface SiteHeaderProps {
-  docsUrl?: string;
-}
-
 function ClerkHeaderAuth() {
   const { isLoaded, isSignedIn } = useAuth();
   if (!isLoaded || !isSignedIn) {
@@ -59,7 +55,7 @@ function ClerkHeaderAuth() {
   );
 }
 
-export function SiteHeader({ docsUrl }: SiteHeaderProps) {
+export function SiteHeader() {
   const pathname = usePathname();
   const normalizedPath = (pathname || "/").replace(/\/$/, "") || "/";
   const [mobileOpen, setMobileOpen] = React.useState(false);
@@ -268,16 +264,9 @@ export function SiteHeader({ docsUrl }: SiteHeaderProps) {
               );
             })}
 
-            {docsUrl ? (
-              <a
-                href={docsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={navLinkClass(false)}
-              >
-                Documentation
-              </a>
-            ) : null}
+            <Link href="/docs" className={navLinkClass(false)}>
+              Docs
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2.5 shrink-0 ml-auto min-[950px]:ml-0">
@@ -404,18 +393,14 @@ export function SiteHeader({ docsUrl }: SiteHeaderProps) {
                 </Link>
               ))}
 
-              {docsUrl ? (
-                <a
-                  href={docsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center gap-2 border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
-                >
-                  <IconBook size={16} stroke={1.8} aria-hidden="true" />
-                  Documentation
-                </a>
-              ) : null}
+              <Link
+                href="/docs"
+                onClick={() => setMobileOpen(false)}
+                className="flex min-h-[44px] items-center gap-2 border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
+              >
+                <IconBook size={16} stroke={1.8} aria-hidden="true" />
+                Docs
+              </Link>
             </div>
 
             <div className="mt-3 flex items-center gap-2 border-t border-[var(--cv-border)] pt-3">

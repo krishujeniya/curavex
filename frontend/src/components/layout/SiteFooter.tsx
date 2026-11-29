@@ -4,7 +4,7 @@ import * as React from "react";
 import Link from "next/link";
 import { IconArrowUp } from "@tabler/icons-react";
 
-export function SiteFooter({ docsUrl }: { docsUrl: string }) {
+export function SiteFooter() {
   const wordmarkRef = React.useRef<HTMLDivElement | null>(null);
   const [inView, setInView] = React.useState(false);
   const [hasMotion, setHasMotion] = React.useState(false);
@@ -59,9 +59,7 @@ export function SiteFooter({ docsUrl }: { docsUrl: string }) {
             <Link href="/">Overview</Link>
             <Link href="/scoring">Scoring</Link>
             <Link href="/monitoring">Monitoring</Link>
-            <a href={docsUrl} target="_blank" rel="noopener noreferrer">
-              API docs
-            </a>
+            <Link href="/docs">User guide</Link>
             <a
               href="https://github.com/krishujeniya/curavex"
               target="_blank"

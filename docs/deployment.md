@@ -6,9 +6,9 @@ Operational runbook for production deployment, health verification, and rollback
 
 ## 1. Architecture and Topology
 
-- **`curavex-frontend`**: Next.js 15 App Router static export (`frontend/out/`) hosted on Cloudflare Pages (`https://curavex.pages.dev`).
-- **`curavex_saas`**: FastAPI drug prediction and MLOps service (`backend/src/api/main.py`, port `8000`), packaged in `deploy/docker/Dockerfile` and `deploy/docker/docker-compose.yml`.
-- **`curavex-api`**: Cloudflare Worker edge gateway (`deploy/edge/worker.ts`) configured via `wrangler.jsonc`.
+- **`curavex-frontend`**: Next.js 16 App Router static export (`frontend/out/`) hosted on Cloudflare Pages (`https://curavex.pages.dev`).
+- **`curavex-api`**: Cloudflare Worker edge gateway (`deploy/edge/worker.ts`, configured by `wrangler.jsonc`) — the production API. It terminates auth (HMAC edge session tokens, Clerk JWTs via JWKS cache, SHA-256-hashed D1 API keys), enforces per-tier rate limits (`RL_FREE`/`RL_STANDARD`/`RL_ENTERPRISE`), meters quota in D1, and serves bundled static JSON metadata.
+- **`curavex_saas`**: FastAPI drug prediction and MLOps service (`backend/src/api/main.py`, port `8000`), packaged in `deploy/docker/Dockerfile` and `deploy/docker/docker-compose.yml`. This is the self-hosted/parity path — it implements the same `/api/v1` surface with in-memory auth and file-based model registry.
 
 ---
 
@@ -20,6 +20,12 @@ Copy the example files and configure secrets via `.env` (never commit `.env` fil
 cp backend/.env.example backend/.env
 cp frontend/.env.example frontend/.env.local
 ```
+
+Frontend-specific notes:
+
+- `NEXT_PUBLIC_API_BASE_URL` — base URL of the API Worker (defaults to `https://api.curavex.workers.dev`).
+- `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` — required for sign-in/sign-up UI; when unset, auth-gated pages render a signed-out state.
+- `NEXT_PUBLIC_API_KEY` — optional API key sent as `X-API-Key`; defaults to the public `demo_key_public_guest` sandbox key.
 
 ---
 

@@ -153,12 +153,14 @@ per-tenant D1 sharding (D1 is designed for this — 100k DBs on paid),
 and possibly a second region strategy. This is an engineering project,
 not a config change — revisit when revenue/traffic justifies it.
 
-## 4. Implementation order (when approved)
+## 4. Implementation order
 
-1. Static assets migration for JSON/docs (biggest free-tier win)
-2. Cache Rules + `/docs` caching
-3. 1 free rate-limit rule on `/predict`
-4. API-key lookup TTL cache (60s)
-5. Content-Length guard + X-Request-Id logging
-6. Usage dashboard/alerting
-7. (Paid) DO quota counters + Queue-buffered writes
+Status as of Nov 2026 — items 1–5 are implemented; 6 remains open.
+
+1. ~~Static assets migration for JSON/docs~~ — done (`deploy/edge/public/`, commits 2799db4, ec37c1b, 08b3731)
+2. ~~Cache Rules + `/docs` caching~~ — done for public GETs via `s-maxage` headers (5e5318b); dashboard Cache Rules still optional
+3. ~~Rate limiting~~ — done via Workers Rate Limiting bindings, three tiers (ec37c1b)
+4. ~~API-key lookup TTL cache (60s)~~ — done (93b5661)
+5. ~~Content-Length guard + X-Request-Id logging~~ — done (93b5661)
+6. Usage dashboard/alerting — open
+7. (Paid) DO quota counters + Queue-buffered writes — open, blocked on Workers Paid

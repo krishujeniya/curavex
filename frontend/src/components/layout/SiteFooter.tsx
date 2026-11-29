@@ -55,9 +55,8 @@ export function SiteFooter() {
             © 2026 Curavex — Clinical treatment-response regression and MLOps
           </p>
           <nav className="footer-links" aria-label="Footer">
-            <Link href="/">Overview</Link>
-            <Link href="/scoring">Scoring</Link>
-            <Link href="/monitoring">Monitoring</Link>
+            <Link href="/pricing">Pricing</Link>
+            <Link href="/monitoring">API Keys</Link>
             <Link href="/docs">User guide</Link>
             <a
               href="https://github.com/krishujeniya/curavex"

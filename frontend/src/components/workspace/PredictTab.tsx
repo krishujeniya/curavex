@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 import {
   IconActivityHeartbeat,
   IconInfoCircle,
@@ -175,9 +176,9 @@ export function PredictTab({
               <span className="font-medium text-[var(--cv-text-primary)] tabular-nums">
                 {billingStatus.remaining} of {billingStatus.limit} free requests remaining this month.
               </span>{" "}
-              <a href="/#pricing" className="text-[var(--cv-text-primary)]">
+              <Link href="/#pricing" className="text-[var(--cv-text-primary)]">
                 View plans
-              </a>
+              </Link>
             </p>
           ) : null}
         </div>
@@ -358,7 +359,7 @@ export function PredictTab({
                     }
                     action={
                       <Button asChild variant="outline" size="md" className="min-h-[44px]">
-                        <a href="/#pricing">View plans</a>
+                        <Link href="/#pricing">View plans</Link>
                       </Button>
                     }
                     className="py-8"

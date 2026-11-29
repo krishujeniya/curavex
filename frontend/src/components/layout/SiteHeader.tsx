@@ -23,7 +23,7 @@ import {
 
 const PRODUCTS = [
   { href: "/scoring", label: "Score" },
-  { href: "/monitoring?tab=keys", label: "API keys" },
+  { href: "/monitoring", label: "API keys" },
 ];
 
 const NAV_LINKS = [
@@ -251,7 +251,9 @@ export function SiteHeader() {
             </div>
 
             {NAV_LINKS.map((item) => {
-              const isActive = normalizedPath === item.href;
+              const isActive = item.href.startsWith("/#")
+                ? normalizedPath === "/"
+                : normalizedPath === item.href;
               return (
                 <Link
                   key={item.href}
@@ -264,7 +266,11 @@ export function SiteHeader() {
               );
             })}
 
-            <Link href="/docs" className={navLinkClass(false)}>
+            <Link
+              href="/docs"
+              aria-current={normalizedPath === "/docs" ? "page" : undefined}
+              className={navLinkClass(normalizedPath === "/docs")}
+            >
               Documentation
             </Link>
           </nav>
@@ -396,6 +402,7 @@ export function SiteHeader() {
               <Link
                 href="/docs"
                 onClick={() => setMobileOpen(false)}
+                aria-current={normalizedPath === "/docs" ? "page" : undefined}
                 className="flex min-h-[44px] items-center gap-2 border-b border-[var(--cv-border)] px-1 text-[15px] font-medium text-[var(--cv-text-secondary)] hover:text-[var(--cv-text-primary)]"
               >
                 <IconBook size={16} stroke={1.8} aria-hidden="true" />

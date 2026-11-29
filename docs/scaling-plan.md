@@ -47,7 +47,7 @@ resource — spend them only on authenticated predicts and key management.
 2. **Aggressive edge caching on all public GETs** (already partially done)
    - `metadata/*`, `models`, `drift`, `openapi.json`: `s-maxage` +
      `stale-while-revalidate` (done in commit 5e5318b — extend to `/docs`).
-   - Add **Cache Rules** (10 free) for `api.curavex.workers.dev/api/v1/metadata/*`
+   - Add **Cache Rules** (10 free) for `curavex.krishujeniya.workers.dev/api/v1/metadata/*`
      etc. if Workers-side headers prove insufficient.
 
 3. **Rate limiting** — DONE via Workers Rate Limiting binding (GA, free plan):

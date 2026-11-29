@@ -201,7 +201,7 @@ export function setAuthTokenGetter(getter: (() => Promise<string | null>) | null
 export function getApiBaseUrl(): string {
   return (
     process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ||
-    "https://api.curavex.workers.dev"
+    "https://curavex.krishujeniya.workers.dev"
   );
 }
 

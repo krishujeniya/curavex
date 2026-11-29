@@ -15,7 +15,7 @@
   <a href="https://github.com/krishujeniya"><img src="https://img.shields.io/badge/author-krishujeniya-black.svg" alt="Author Krish Ujeniya" /></a>
 </p>
 
-**Live Dashboard:** [curavex.pages.dev](https://curavex.pages.dev/)
+**Live Dashboard:** [curavex.pages.dev](https://curavex.pages.dev/) · **User Guide:** [curavex.pages.dev/docs](https://curavex.pages.dev/docs)
 
 Curavex is a clinical treatment-response regression and MLOps governance platform created and maintained by [Krish Ujeniya (`@krishujeniya`)](https://github.com/krishujeniya). It predicts patient improvement scores from pharmacology parameters, scores multi-subject cohorts via CSV, and tracks model drift and inference latency.
 

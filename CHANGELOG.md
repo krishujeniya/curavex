@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- In-app user guide at `/docs`: what Curavex does, scoring walkthrough, API key management, plans/quotas/rate limits, full API endpoint reference, and troubleshooting.
 - API key management: D1-persisted keys with SHA-256 hashed storage, one-time reveal, 3-key limit, and per-key monthly usage dashboard (`/monitoring`).
 - User accounts and session auth: HMAC edge tokens (24h TTL) issued by the Worker, Clerk JWT verification via JWKS cache, signup/signin/me/signout endpoints.
 - Tiered rate limiting on the edge via Workers Rate Limiting bindings (`RL_FREE` 60, `RL_STANDARD` 300, `RL_ENTERPRISE` 1200 req/60s).

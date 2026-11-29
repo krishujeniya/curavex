@@ -59,6 +59,7 @@ export function SiteFooter({ docsUrl }: { docsUrl: string }) {
             <Link href="/">Overview</Link>
             <Link href="/scoring">Scoring</Link>
             <Link href="/monitoring">Monitoring</Link>
+            <Link href="/docs">User guide</Link>
             <a href={docsUrl} target="_blank" rel="noopener noreferrer">
               API docs
             </a>

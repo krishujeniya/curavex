@@ -27,6 +27,7 @@ const PRODUCTS = [
 ];
 
 const NAV_LINKS = [
+  { href: "/docs", label: "Docs" },
   { href: "/#pricing", label: "Pricing" },
 ];
 

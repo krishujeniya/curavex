@@ -18,6 +18,7 @@ import { Separator } from "@/components/wensity/separator";
 
 const FREE_FEATURES = [
   "5 scoring requests per calendar month",
+  "10 API calls per month per key",
   "Single-patient clinical scoring",
   "Calibrated 95% confidence intervals",
   "Local feature attribution breakdown",

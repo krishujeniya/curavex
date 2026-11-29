@@ -77,6 +77,8 @@ flowchart TD
 
 All protected routes accept `X-API-Key` or `Authorization: Bearer <key>`. Requests without credentials fall back to the public `demo_key_public_guest` sandbox key (free tier). Interactive OpenAPI documentation is served at `/docs` (ReDoc at `/redoc`).
 
+**Free-plan quotas:** 5 web scoring requests per user per calendar month, plus 10 API calls per month per generated key (up to 3 keys per user). Quotas reset monthly; Enterprise plans get custom volume.
+
 | Method | Endpoint | Description |
 |:---|:---|:---|
 | `POST` | `/api/v1/predict` | Single patient clinical response prognosis and feature attributions |

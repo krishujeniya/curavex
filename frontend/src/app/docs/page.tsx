@@ -372,9 +372,9 @@ export default function DocsPage() {
                 every API request.
               </li>
               <li>
-                Each key includes <strong>10 calls per calendar month</strong>;
-                the Dashboard tab shows calls this month, total calls, and a
-                per-key usage bar.
+                Each key includes <strong>10 API calls per calendar month</strong>{" "}
+                (free plan); the Dashboard tab shows calls this month, total
+                calls, and a per-key usage bar.
               </li>
             </ul>
           </Section>
@@ -386,7 +386,7 @@ export default function DocsPage() {
                 [
                   "Free",
                   "$0 / month",
-                  "5 web scoring requests per calendar month, confidence intervals, feature attribution, drift monitoring",
+                  "5 web scoring requests per calendar month, 10 API calls per month per key, confidence intervals, feature attribution, drift monitoring",
                 ],
                 [
                   "Enterprise",

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="cvCardBg" cx="25%" cy="45%" r="85%">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="65%" stop-color="#0d0d0d"/>
+      <stop offset="100%" stop-color="#0e0e0e"/>
+    </radialGradient>
+    <radialGradient id="cvEmblemGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.06"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.02"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Canvas background -->
+  <rect width="1200" height="630" fill="url(#cvCardBg)"/>
+
+  <!-- Subtle radial ambient glow behind emblem -->
+  <circle cx="995" cy="278" r="240" fill="url(#cvEmblemGlow)"/>
+
+  <!-- Outer rounded border card -->
+  <rect x="28" y="28" width="1144" height="574" rx="24" fill="none" stroke="#303030" stroke-width="1.5"/>
+
+  <!-- Category pill badge -->
+  <g transform="translate(72, 74)">
+    <rect width="258" height="38" rx="19" fill="#121214" stroke="#3a3a3d" stroke-width="1.2"/>
+    <text x="129" y="24" fill="#f4f4f5" font-family="'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12.5" font-weight="700" letter-spacing="1.4" text-anchor="middle">CLINICAL MLOPS PLATFORM</text>
+  </g>
+
+  <!-- Brand title -->
+  <text x="72" y="226" fill="#ffffff" font-family="'DejaVu Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="82" font-weight="700" letter-spacing="-2">Curavex</text>
+
+  <!-- Subtitle -->
+  <text x="72" y="274" fill="#a8a8ad" font-family="'DejaVu Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="22.5" font-weight="400">Treatment response regression and drift observability</text>
+
+  <!-- Author attribution -->
+  <text x="72" y="336" fill="#9a9aa0" font-family="'DejaVu Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="20">Created &amp; Maintained by <tspan fill="#ffffff" font-weight="700">Krish Ujeniya (@krishujeniya)</tspan></text>
+
+  <!-- Feature pills -->
+  <g transform="translate(72, 405)">
+    <rect x="0" y="0" width="142" height="44" rx="22" fill="#121214" stroke="#3a3a3d" stroke-width="1.2"/>
+    <text x="71" y="27" fill="#f4f4f5" font-family="'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle">scikit-learn</text>
+
+    <rect x="156" y="0" width="160" height="44" rx="22" fill="#121214" stroke="#3a3a3d" stroke-width="1.2"/>
+    <text x="236" y="27" fill="#f4f4f5" font-family="'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle">KS / PSI Drift</text>
+
+    <rect x="330" y="0" width="124" height="44" rx="22" fill="#121214" stroke="#3a3a3d" stroke-width="1.2"/>
+    <text x="392" y="27" fill="#f4f4f5" font-family="'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle">Batch CSV</text>
+
+    <rect x="468" y="0" width="108" height="44" rx="22" fill="#121214" stroke="#3a3a3d" stroke-width="1.2"/>
+    <text x="522" y="27" fill="#f4f4f5" font-family="'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="700" text-anchor="middle">FastAPI</text>
+  </g>
+
+  <!-- Right-side concentric emblem rings + Curavex mark -->
+  <g transform="translate(995, 278)">
+    <circle r="120" fill="none" stroke="#262628" stroke-width="1.5"/>
+    <circle r="92" fill="#0d0d0f" stroke="#424246" stroke-width="1.5"/>
+    <g transform="scale(0.168) translate(-498.8, -499.0)">
+      <path fill="#ffffff" fill-rule="evenodd" d="M 292.0 825.4 L 265.6 825.4 L 243.2 822.5 L 157.2 800.6 L 152.7 800.8 L 146.2 809.6 L 143.6 808.8 L 135.3 801.8 L 112.9 773.4 L 109.4 762.7 L 108.8 750.0 L 113.1 735.4 L 119.0 726.6 L 127.0 719.3 L 137.7 713.6 L 147.5 711.4 L 172.9 713.6 L 243.2 727.8 L 271.5 730.0 L 293.9 725.9 L 311.5 720.0 L 328.1 712.2 L 344.7 701.3 L 369.4 676.8 L 385.9 649.4 L 434.5 532.2 L 492.7 405.3 L 517.4 356.4 L 547.3 309.6 L 582.4 268.6 L 611.3 242.0 L 648.4 214.7 L 676.8 198.1 L 704.1 187.1 L 735.4 180.1 L 798.8 172.7 L 811.5 173.6 L 824.2 177.2 L 846.7 190.1 L 856.8 200.2 L 865.7 212.9 L 870.5 223.6 L 874.3 239.3 L 874.5 256.8 L 872.6 267.6 L 866.6 283.2 L 859.8 293.9 L 841.8 311.1 L 819.3 321.6 L 798.8 324.7 L 750.0 324.6 L 735.4 326.3 L 697.3 347.3 L 665.0 373.6 L 638.5 404.3 L 616.9 438.5 L 538.9 586.9 L 493.5 683.6 L 476.9 712.9 L 458.2 739.3 L 440.4 758.3 L 422.9 773.9 L 404.3 787.2 L 381.8 800.1 L 359.4 809.8 L 335.0 817.7 L 292.0 825.4 Z M 856.4 330.2 L 854.7 330.1 L 855.7 327.1 L 887.7 265.3 L 888.7 260.6 L 888.7 279.4 L 883.9 296.9 L 871.1 317.4 L 856.4 330.2 Z"/>
+    </g>
+  </g>
+
+  <!-- Footer divider -->
+  <line x1="72" y1="512" x2="1128" y2="512" stroke="#28282a" stroke-width="1"/>
+
+  <!-- Footer URLs -->
+  <text x="72" y="553" fill="#f4f4f5" font-family="'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">https://curavex.pages.dev/</text>
+  <text x="1128" y="553" fill="#9a9aa0" font-family="'DejaVu Sans Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" text-anchor="end">github.com/krishujeniya</text>
+</svg>

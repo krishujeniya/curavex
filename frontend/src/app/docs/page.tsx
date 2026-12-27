@@ -13,6 +13,38 @@ export const metadata: Metadata = {
   description:
     "Curavex user guide: what the platform does, how to score patients, manage API keys, and understand plans, quotas, and rate limits.",
   alternates: { canonical: "https://curavex.pages.dev/docs" },
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://curavex.pages.dev/docs",
+    siteName: "Curavex by Krish Ujeniya",
+    title: "User Guide — Curavex",
+    description:
+      "Curavex user guide: what the platform does, how to score patients, manage API keys, and understand plans, quotas, and rate limits.",
+    images: [
+      {
+        url: "/assets/social-card.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Curavex by Krish Ujeniya — Clinical Treatment Response & MLOps Platform",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@krishujeniya",
+    creator: "@krishujeniya",
+    title: "User Guide — Curavex",
+    description:
+      "Curavex user guide: what the platform does, how to score patients, manage API keys, and understand plans, quotas, and rate limits.",
+    images: [
+      {
+        url: "/assets/social-card.png",
+        alt: "Curavex by Krish Ujeniya — Clinical Treatment Response & MLOps Platform",
+      },
+    ],
+  },
 };
 
 const SECTIONS = [

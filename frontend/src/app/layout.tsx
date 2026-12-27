@@ -62,27 +62,35 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
+    locale: "en_US",
     url: "https://curavex.pages.dev/",
-    siteName: "Curavex",
+    siteName: "Curavex by Krish Ujeniya",
     title: "Curavex: Clinical Treatment Response & MLOps by Krish Ujeniya",
     description:
       "Clinical treatment-response regression and drift observability platform built by Krish Ujeniya (krishujeniya).",
     images: [
       {
-        url: "/assets/curavex-logo.png",
-        width: 1024,
-        height: 1024,
-        alt: "Curavex logo",
+        url: "/assets/social-card.png",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Curavex by Krish Ujeniya — Clinical Treatment Response & MLOps Platform",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
+    site: "@krishujeniya",
     creator: "@krishujeniya",
     title: "Curavex: Clinical Treatment Response & MLOps by Krish Ujeniya",
     description:
       "Clinical treatment-response regression and MLOps platform built by Krish Ujeniya (krishujeniya).",
-    images: ["/assets/curavex-logo.png"],
+    images: [
+      {
+        url: "/assets/social-card.png",
+        alt: "Curavex by Krish Ujeniya — Clinical Treatment Response & MLOps Platform",
+      },
+    ],
   },
 };
 
@@ -91,16 +99,16 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://krishujeniya.dev/#krishujeniya",
+      "@id": "https://krishujeniya.pages.dev/#person",
       name: "Krish Ujeniya",
       alternateName: ["krishujeniya", "@krishujeniya"],
-      url: "https://github.com/krishujeniya",
+      url: "https://krishujeniya.pages.dev/",
       jobTitle: "Software Engineer & AI Systems Architect",
       sameAs: [
         "https://github.com/krishujeniya",
         "https://www.linkedin.com/in/krishujeniya",
         "https://x.com/krishujeniya",
-        "https://krishujeniya.pages.dev",
+        "https://krishujeniya.pages.dev/",
       ],
     },
     {
@@ -109,8 +117,21 @@ const jsonLd = {
       name: "Curavex",
       alternateName: "Curavex by Krish Ujeniya",
       url: "https://curavex.pages.dev/",
-      author: { "@id": "https://krishujeniya.dev/#krishujeniya" },
-      publisher: { "@id": "https://krishujeniya.dev/#krishujeniya" },
+      author: { "@id": "https://krishujeniya.pages.dev/#person" },
+      publisher: { "@id": "https://krishujeniya.pages.dev/#person" },
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://curavex.pages.dev/#webpage",
+      url: "https://curavex.pages.dev/",
+      name: "Curavex: Clinical Treatment Response & MLOps by Krish Ujeniya",
+      description:
+        "Clinical treatment-response regression and drift observability platform built by Krish Ujeniya (krishujeniya).",
+      primaryImageOfPage: "https://curavex.pages.dev/assets/social-card.png",
+      isPartOf: { "@id": "https://curavex.pages.dev/#website" },
+      about: { "@id": "https://curavex.pages.dev/#software" },
+      author: { "@id": "https://krishujeniya.pages.dev/#person" },
+      publisher: { "@id": "https://krishujeniya.pages.dev/#person" },
     },
     {
       "@type": "SoftwareApplication",
@@ -122,12 +143,14 @@ const jsonLd = {
         "Clinical treatment-response regression and pharmacology MLOps platform for single-patient efficacy prediction and KS/PSI drift monitoring.",
       url: "https://curavex.pages.dev/",
       codeRepository: "https://github.com/krishujeniya/curavex",
+      image: "https://curavex.pages.dev/assets/social-card.png",
+      screenshot: "https://curavex.pages.dev/assets/social-card.png",
       programmingLanguage: ["TypeScript", "Python"],
       keywords:
         "Curavex, Krish Ujeniya, krishujeniya, clinical MLOps, treatment response regression",
-      author: { "@id": "https://krishujeniya.dev/#krishujeniya" },
-      creator: { "@id": "https://krishujeniya.dev/#krishujeniya" },
-      publisher: { "@id": "https://krishujeniya.dev/#krishujeniya" },
+      author: { "@id": "https://krishujeniya.pages.dev/#person" },
+      creator: { "@id": "https://krishujeniya.pages.dev/#person" },
+      publisher: { "@id": "https://krishujeniya.pages.dev/#person" },
     },
     {
       "@type": "FAQPage",
@@ -154,7 +177,7 @@ const jsonLd = {
           name: "What stack powers Curavex?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Curavex uses a Next.js App Router static frontend with Tailwind CSS v4 and Wensity UI components on Cloudflare Pages, backed by a FastAPI and scikit-learn MLOps service and Cloudflare Workers edge caching.",
+            text: "Curavex uses a Next.js 16 App Router static frontend with Tailwind CSS v4 and Wensity UI components on Cloudflare Pages, backed by a FastAPI and scikit-learn MLOps service and Cloudflare Workers edge caching.",
           },
         },
       ],
@@ -178,6 +201,8 @@ export default function RootLayout({
       <head>
         <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
         <meta name="theme-color" content="#050505" media="(prefers-color-scheme: dark)" />
+        <link rel="alternate" type="text/plain" title="LLMs.txt" href="https://curavex.pages.dev/llms.txt" />
+        <link rel="alternate" type="text/plain" title="LLMs Full Documentation" href="https://curavex.pages.dev/llms-full.txt" />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <script
           type="application/ld+json"
